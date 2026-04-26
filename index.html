@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サウナの入り方 — SyncZone for Ex</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #2e2922;
+  --sand: #f5f0e8;
+  --mist: #f9f6f0;
+  --sand-dark: #e8e1d4;
+  --water: #8a9e9a;
+  --water-light: #b0c4c0;
+  --water-pale: #dce9e6;
+  --earth: #7a7060;
+  --earth-light: #9a9080;
+  --stone: #c8c2b4;
+  --serif: 'Shippori Mincho', serif;
+  --serif-en: 'EB Garamond', serif;
+  --sans: 'Noto Sans JP', sans-serif;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--sand); color: var(--ink); line-height: 1.7; }
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999;
+}
+
+/* NAV */
+header {
+  padding: 28px 60px;
+  border-bottom: 0.5px solid var(--sand-dark);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0;
+  background: rgba(245,240,232,.95);
+  backdrop-filter: blur(12px); z-index: 100;
+}
+.header-logo {
+  font-family: var(--serif); font-size: 14px; letter-spacing: .14em;
+  color: var(--ink); border: 0.5px solid var(--stone); padding: 6px 14px;
+}
+.header-label { font-family: var(--serif-en); font-size: 11px; font-style: italic; color: var(--water); letter-spacing: .14em; }
+
+/* HERO */
+.hero {
+  padding: 100px 60px 88px;
+  position: relative; overflow: hidden; background: var(--sand);
+}
+.hero::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 400px; height: 400px; border-radius: 50%;
+  border: 0.5px solid var(--sand-dark);
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 32px;
+  opacity: 0; animation: fadeUp .7s var(--ease) .2s forwards;
+}
+.hero-eyebrow-line { width: 24px; height: 0.5px; background: var(--water); }
+.hero-eyebrow-text { font-family: var(--serif-en); font-size: 15px; font-style: italic; letter-spacing: .2em; color: var(--water); }
+.hero-headline {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5.5vw, 54px);
+  font-weight: 400; line-height: 1.4; color: var(--ink);
+  margin-bottom: 28px; max-width: 560px;
+  opacity: 0; animation: fadeUp .8s var(--ease) .4s forwards;
+}
+.hero-sub {
+  font-size: 14px; font-weight: 300; color: var(--earth);
+  line-height: 2.2; max-width: 480px;
+  opacity: 0; animation: fadeUp .8s var(--ease) .6s forwards;
+}
+
+/* KEYWORD */
+.keyword-sec {
+  background: var(--mist); padding: 80px 60px;
+  border-top: 0.5px solid var(--sand-dark);
+  border-bottom: 0.5px solid var(--sand-dark);
+}
+.keyword-inner { max-width: 760px; margin: 0 auto; }
+.keyword-main {
+  font-family: var(--serif);
+  font-size: clamp(20px, 3.5vw, 32px);
+  font-weight: 400; line-height: 1.8; color: var(--ink); margin-bottom: 24px;
+}
+.keyword-main em { font-style: normal; border-bottom: 1.5px solid var(--water-light); padding-bottom: 2px; }
+.keyword-sub { font-size: 14px; font-weight: 300; color: var(--earth); line-height: 2.3; }
+
+/* SECTIONS */
+.sec { padding: 88px 60px; border-bottom: 0.5px solid var(--sand-dark); }
+.sec.alt { background: var(--mist); }
+.sec-inner { max-width: 760px; margin: 0 auto; }
+
+.sec-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.sec-eyebrow-line { width: 16px; height: 0.5px; background: var(--water); }
+.sec-eyebrow-text { font-family: var(--serif-en); font-size: 15px; font-style: italic; letter-spacing: .18em; color: var(--water); }
+.sec-title { font-family: var(--serif); font-size: clamp(20px, 3vw, 28px); font-weight: 400; color: var(--ink); margin-bottom: 24px; line-height: 1.65; }
+.sec-body { font-size: 14px; font-weight: 300; color: var(--earth); line-height: 2.3; margin-bottom: 20px; }
+.sec-body:last-child { margin-bottom: 0; }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 1px; background: var(--sand-dark); margin: 36px 0; }
+.step {
+  display: grid; grid-template-columns: 56px 1fr;
+  background: var(--sand);
+  border-bottom: 0.5px solid var(--sand-dark);
+}
+.step:last-child { border-bottom: none; }
+.step:nth-child(even) { background: var(--mist); }
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; padding: 28px 0 28px 24px; gap: 8px;
+}
+
+.step-num { font-family: var(--serif-en); font-size: 18px; font-style: italic; color: var(--water); line-height: 1; }
+.step-icon { width: 1.5px; height: 20px; background: linear-gradient(to bottom, var(--water-light), transparent); border-radius: 1px; }
+.step-right { padding: 28px 24px; }
+.step-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+.step-body { font-size: 13px; font-weight: 300; color: var(--earth-light); line-height: 2.05; }
+.step-time {
+  display: inline-block; margin-top: 10px;
+  font-family: var(--serif-en); font-size: 11px; font-style: italic;
+  color: var(--water); letter-spacing: .1em;
+  border: 0.5px solid var(--water-light); padding: 2px 10px;
+}
+
+/* TIPS */
+.tips { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--sand-dark); margin: 36px 0; }
+.tip { background: var(--sand); padding: 24px 22px; }
+.tip:nth-child(even) { background: var(--mist); }
+.tip-label { font-family: var(--serif-en); font-size: 11px; font-style: italic; color: var(--water); letter-spacing: .14em; margin-bottom: 8px; }
+.tip-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+.tip-body { font-size: 12px; font-weight: 300; color: var(--earth-light); line-height: 1.95; }
+
+/* HIGHLIGHT */
+.highlight { background: var(--water-pale); border-left: 2px solid var(--water-light); padding: 28px 28px; margin: 36px 0; }
+.highlight-label { font-family: var(--serif-en); font-size: 11px; font-style: italic; letter-spacing: .16em; color: var(--water); margin-bottom: 12px; }
+.highlight-text { font-family: var(--serif); font-size: 16px; font-weight: 400; color: var(--ink); line-height: 2; }
+
+/* WARNING */
+.warning { background: var(--sand); border: 0.5px solid var(--sand-dark); border-left: 2px solid #c4a882; padding: 20px 24px; margin: 20px 0; }
+.warning-label { font-family: var(--serif-en); font-size: 11px; font-style: italic; color: #a08060; letter-spacing: .12em; margin-bottom: 8px; }
+.warning-text { font-size: 13px; font-weight: 300; color: var(--earth); line-height: 1.95; }
+
+/* FINAL */
+.final-sec { background: var(--ink); padding: 72px 60px; text-align: center; }
+.final-text {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2.5vw, 22px);
+  font-weight: 400; color: var(--sand);
+  line-height: 1.9; max-width: 520px; margin: 0 auto;
+}
+
+footer {
+  padding: 32px 60px; border-top: 0.5px solid var(--sand-dark);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--mist);
+}
+.footer-logo { font-family: var(--serif); font-size: 13px; letter-spacing: .12em; color: var(--ink); }
+.footer-tag { font-family: var(--serif-en); font-size: 11px; font-style: italic; color: var(--water); }
+
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 680px) {
+  header, .hero, .keyword-sec, .sec, .final-sec, footer { padding-left: 24px; padding-right: 24px; }
+  .tips { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 1fr; }
+  .step-left { flex-direction: row; padding: 16px 20px 0; }
+  .step-icon { display: none; }
+}
+
+
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">SyncZone for Ex</div>
+  <div class="header-label">for test users</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-line"></div>
+    <div class="hero-eyebrow-text">How to Sauna</div>
+  </div>
+  <h1 class="hero-headline">サウナの入り方。</h1>
+<div class="hero-deco-row">
+    
+    
+  </div>
+  <div class="hero-deco-row">
+    
+    
+  </div>
+</div>
+<p class="hero-sub">
+    SyncZoneのセッション前に最適な「ととのい方」を知っておくと、<br>
+    セッションの質が大きく変わります。<br>
+    セッションの前に、一度読んでおいてください。
+  </p>
+</section>
+
+<!-- KEYWORD -->
+<section class="keyword-sec fade-in">
+  <div class="keyword-inner">
+    <div class="sec-eyebrow" style="margin-bottom:20px">
+      <div class="sec-eyebrow-line"></div>
+      <div class="sec-eyebrow-text">Basic Concept</div>
+    </div>
+    <div class="keyword-main">
+      「サウナ→水風呂→外気浴」を1セットに。<br>
+      これを繰り返すことで<em>「ととのう」</em>が生まれます。
+    </div>
+    <p class="keyword-sub">
+      「ととのう」とは、深いリラックス状態のことです。<br>
+      頭の中の雑念が消え、思考がクリアになる。<br>
+
+    </p>
+  </div>
+</section>
+
+<!-- ととのうとは -->
+<section class="sec alt fade-in">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <div class="sec-eyebrow-text">What is "Totonou"?</div>
+    </div>
+    <div class="sec-title">「ととのう」とは何か。</div>
+
+    <p class="sec-body">
+      「ととのう」とは、深いリラックス状態のことです。<br>
+      頭の中の雑念が消え、思考がクリアになる。
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:20px;border-top:0.5px solid var(--sand-dark);padding-top:28px;">
+      <div style="display:flex;gap:20px;align-items:baseline;">
+        <span style="font-size:11px;color:var(--water);font-family:var(--serif-en);font-style:italic;letter-spacing:.1em;flex-shrink:0;min-width:60px;">自律神経</span>
+        <span style="font-size:12px;font-weight:300;color:var(--earth-light);line-height:1.9;">サウナで交感神経が活性化し、外気浴で副交感神経が優位に。この切り替えが「ととのい」の正体です。</span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:baseline;">
+        <span style="font-size:11px;color:var(--water);font-family:var(--serif-en);font-style:italic;letter-spacing:.1em;flex-shrink:0;min-width:60px;">脳内物質</span>
+        <span style="font-size:12px;font-weight:300;color:var(--earth-light);line-height:1.9;">β-エンドルフィン・セロトニンが分泌され、多幸感とリラックスが同時に訪れます。</span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:baseline;">
+        <span style="font-size:11px;color:var(--water);font-family:var(--serif-en);font-style:italic;letter-spacing:.1em;flex-shrink:0;min-width:60px;">血流</span>
+        <span style="font-size:12px;font-weight:300;color:var(--earth-light);line-height:1.9;">血管の拡張・収縮を繰り返すポンプ作用が全身の血流を促進。疲労回復と脳への酸素供給を高めます。</span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:baseline;">
+        <span style="font-size:11px;color:var(--water);font-family:var(--serif-en);font-style:italic;letter-spacing:.1em;flex-shrink:0;min-width:60px;">思考</span>
+        <span style="font-size:12px;font-weight:300;color:var(--earth-light);line-height:1.9;">深層の思考・感情にアクセスしやすい状態になります。「するりと本音が出る」のはこの状態によるものです。</span>
+      </div>
+    </div>
+
+    <p style="font-size:11px;color:var(--stone);margin-top:24px;">
+      出典：日本サウナ学会 加藤容崇医師の研究
+    </p>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec fade-in">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <div class="sec-eyebrow-text">Basic Flow</div>
+    </div>
+    <div class="sec-title">基本の3ステップ。</div>
+        <div class="steps">
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">1</div>
+        </div>
+        <div class="step-right">
+          <div class="step-title">サウナ室に入る</div>
+          <div class="step-body">
+            温度は80〜100℃が目安。<br>
+            下段より上段の方が温度が高いため、慣れていない方は下段から。<br>
+            「もう少しいられる」くらいで出るのがベストです。我慢しすぎは逆効果。
+          </div>
+          <span class="step-time">目安：8〜12分</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">2</div>
+        </div>
+        <div class="step-right">
+          <div class="step-title">水風呂に入る</div>
+          <div class="step-body">
+            サウナ室を出たらかけ湯をして、ゆっくり水風呂へ。<br>
+            最初は冷たく感じますが、30秒ほどで体が慣れてきます。<br>
+            個室サウナなら周りを気にせず入れます。
+          </div>
+          <span class="step-time">目安：1〜2分</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">3</div>
+        </div>
+        <div class="step-right">
+          <div class="step-title">外気浴（休憩）</div>
+          <div class="step-body">
+            水風呂を出たら、椅子やベンチで静かに休む。<br>
+            ここが最も大事なステップ。目を閉じてただ存在する。<br>
+            「ととのい」はこの瞬間にやってきます。<br>
+            思考が静かになり、頭がクリアになる感覚を体感してください。
+          </div>
+          <span class="step-time">目安：5〜10分</span>
+        </div>
+      </div>
+    </div>
+    <p class="sec-body">
+      このセットを2〜3回繰り返すのが理想です。
+    </p>
+  </div>
+</section>
+
+<!-- ととのい後 -->
+<section class="sec fade-in">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <div class="sec-eyebrow-text">After Sauna</div>
+    </div>
+    <div class="sec-title">ととのった後、どうすればいいか。</div>
+    <p class="sec-body">
+      外気浴が終わったら、着替えてラウンジやカフェなど<br>
+      話しやすい場所へ移動してください。<br>
+      ととのいの状態は20〜30分ほど続きます。
+    </p>
+    <p class="sec-body">
+      ととのいを持続させるため、移動中も極力スマホは見ないようにしてください。<br>
+      ノイズが入ると、せっかくのととのいが薄れてしまいます。
+    </p>
+
+    </div>
+</section>
+
+<!-- 施設選び -->
+<section class="sec alt fade-in">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">
+      <div class="sec-eyebrow-line"></div>
+      <div class="sec-eyebrow-text">Facility</div>
+    </div>
+    <div class="sec-title">施設選びに迷ったら。</div>
+    <p class="sec-body">
+      どこのサウナに行けばいいかわからない場合は、お気軽にご連絡ください。<br>
+      あなたのご自宅・職場の近くでおすすめの施設をアドバイスします。<br>
+      個室サウナを中心にご提案しますが、一般施設でも全く問題ありません。
+    </p>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="footer-logo">SyncZone for Ex</div>
+  <div class="footer-tag">Sauna × Coaching for Executives</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
